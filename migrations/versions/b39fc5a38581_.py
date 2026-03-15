@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: 265c239afb0f
-Revises: 45b21c7b6de9
-Create Date: 2026-02-03 19:10:00.236181
+Revision ID: b39fc5a38581
+Revises: 
+Create Date: 2026-02-14 09:40:57.623265
 
 """
 from typing import Sequence, Union
@@ -12,8 +12,8 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '265c239afb0f'
-down_revision: Union[str, Sequence[str], None] = '45b21c7b6de9'
+revision: str = 'b39fc5a38581'
+down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
@@ -26,6 +26,21 @@ def upgrade() -> None:
     sa.Column('category_image', sa.String(), nullable=False),
     sa.Column('category_name', sa.String(length=20), nullable=False),
     sa.PrimaryKeyConstraint('id')
+    )
+    op.create_table('profile',
+    sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
+    sa.Column('first_name', sa.String(length=30), nullable=False),
+    sa.Column('last_name', sa.String(length=50), nullable=False),
+    sa.Column('username', sa.String(), nullable=False),
+    sa.Column('email', sa.String(), nullable=False),
+    sa.Column('password', sa.String(), nullable=False),
+    sa.Column('age', sa.Integer(), nullable=True),
+    sa.Column('phone_number', sa.String(), nullable=True),
+    sa.Column('status', sa.Enum('gold', 'silver', 'bronze', 'simple', name='statuschoices'), nullable=False),
+    sa.Column('date_registered', sa.Date(), nullable=False),
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('email'),
+    sa.UniqueConstraint('username')
     )
     op.create_table('subcategory',
     sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
@@ -76,5 +91,6 @@ def downgrade() -> None:
     op.drop_table('product_image')
     op.drop_table('product')
     op.drop_table('subcategory')
+    op.drop_table('profile')
     op.drop_table('category')
     # ### end Alembic commands ###

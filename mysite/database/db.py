@@ -4,7 +4,7 @@ from sqlalchemy.ext.declarative import declarative_base
 
 
 
-DB_URL = 'postgresql://postgres:admin@localhost/shop_app'
+DB_URL = 'postgresql://postgres:admin@localhost/shop_fastapi'
 engine = create_engine(DB_URL)
 
 
